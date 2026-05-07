@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Hannah's Day❕</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Quicksand:wght@500;600&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --yellow:       #FFE066;
+    --yellow-light: #FFF8CC;
+    --yellow-deep:  #E8B800;
+    --blue:         #74C8F5;
+    --blue-light:   #D6EEFF;
+    --blue-deep:    #1E8FC4;
+    --cream:        #FDFBF4;
+    --text:         #3a3228;
+    --text-soft:    #7a6e62;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .bubbles-bg {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .bubble {
+    position: absolute; border-radius: 50%;
+    animation: riseUp linear infinite; opacity: 0;
+  }
+  @keyframes riseUp {
+    0%   { transform: translateY(105vh); opacity: 0; }
+    8%   { opacity: 0.45; }
+    92%  { opacity: 0.28; }
+    100% { transform: translateY(-8vh); opacity: 0; }
+  }
+
+  .page {
+    position: relative; z-index: 1;
+    max-width: 560px; margin: 0 auto;
+    padding: 52px 28px 80px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 48px;
+  }
+
+  .header {
+    text-align: center;
+    animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: 'Caveat', cursive;
+    font-size: 1rem; font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--blue); opacity: 0.65;
+    margin-bottom: 10px;
+  }
+
+  .main-title {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2.4rem, 8vw, 3.4rem);
+    font-weight: 700; line-height: 1.18;
+    color: var(--blue-deep);
+    letter-spacing: 0.5px;
+  }
+  .main-title em {
+    font-style: italic;
+    color: var(--yellow-deep);
+    font-size: 1.18em;
+    display: inline-block;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+    text-shadow: 2px 2px 0 rgba(232,184,0,0.18);
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem; font-weight: 400;
+    color: var(--text-soft); letter-spacing: 0.4px;
+    font-style: italic; opacity: 0.75;
+  }
+
+  .date-pill {
+    display: inline-block; margin-top: 16px;
+    padding: 5px 18px; border-radius: 999px;
+    border: 1.5px solid var(--yellow-deep);
+    background: var(--yellow-light);
+    font-family: 'Caveat', cursive;
+    font-size: 1rem; font-weight: 600;
+    color: var(--yellow-deep);
+    letter-spacing: 0.5px;
+    animation: fadeUp 0.9s 0.2s both;
+  }
+
+  .divider {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    opacity: 0.35;
+    animation: fadeUp 0.9s 0.1s both;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--blue); }
+  .divider-dot  { font-size: 0.7rem; color: var(--blue); }
+
+  .label {
+    font-size: 0.67rem; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--blue); opacity: 0.65;
+    align-self: flex-start;
+    animation: fadeUp 0.9s 0.15s both;
+  }
+
+  .bread-section {
+    width: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 14px;
+    animation: fadeUp 0.9s 0.2s both;
+  }
+
+  .bread-wrap { position: relative; width: 196px; }
+
+  .candles-stage {
+    display: flex; justify-content: center;
+    align-items: flex-end; min-height: 70px;
+    position: relative; margin-bottom: 6px;
+  }
+  .c-group {
+    position: absolute; bottom: 0;
+    display: flex; gap: 10px; align-items: flex-end;
+  }
+  .c-old {
+    animation: oldFade 5s ease forwards;
+    animation-play-state: running;
+  }
+  .c-new {
+    opacity: 0;
+    animation: newPop 5.5s ease forwards;
+    animation-play-state: running;
+  }
+
+  @keyframes oldFade {
+    0%   { opacity: 0; transform: translateY(8px); }
+    8%   { opacity: 1; transform: translateY(0); }
+    58%  { opacity: 1; transform: translateY(0) rotate(0deg); }
+    78%  { opacity: 0; transform: translateY(-20px) rotate(7deg) scale(0.88); }
+    100% { opacity: 0; transform: translateY(-28px) rotate(10deg) scale(0.82); }
+  }
+  @keyframes newPop {
+    0%,58% { opacity: 0; transform: translateY(14px) scale(0.88); }
+    76%    { opacity: 1; transform: translateY(-6px) scale(1.06); }
+    87%    { opacity: 1; transform: translateY(2px) scale(0.98); }
+    100%   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .num-candle {
+    display: flex; flex-direction: column; align-items: center;
+    animation: wobble 2s ease-in-out infinite alternate;
+  }
+  .num-candle:nth-child(2) { animation-delay: 0.5s; }
+  @keyframes wobble { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+  .flame {
+    width: 10px; height: 16px; margin-bottom: 2px;
+    background: radial-gradient(ellipse at 50% 85%, #ffe066 25%, #ff9500 68%, transparent 100%);
+    border-radius: 50% 50% 35% 35%;
+    filter: drop-shadow(0 0 5px rgba(255, 200, 0, 0.7));
+    animation: flicker 0.45s ease-in-out infinite alternate;
+  }
+  @keyframes flicker {
+    from { transform: scaleX(1) scaleY(1); }
+    to   { transform: scaleX(0.80) scaleY(1.10); }
+  }
+
+  .num-body {
+    width: 30px; height: 42px;
+    border-radius: 6px 6px 5px 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 1.3rem;
+    color: #fff;
+    box-shadow: inset 0 -3px 5px rgba(0,0,0,0.12), 0 2px 5px rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .num-body::after {
+    content: ''; position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 5px; background: rgba(255,255,255,0.38); border-radius: 2px;
+  }
+
+  .c-old .num-candle:nth-child(1) .num-body { background: linear-gradient(150deg,#a8d4ec,#5ea8cc); border: 2px solid #4888aa; }
+  .c-old .num-candle:nth-child(2) .num-body { background: linear-gradient(150deg,#e0d080,#b8a030); border: 2px solid #988020; color: #fff; }
+  .c-new .num-candle:nth-child(1) .num-body { background: linear-gradient(150deg,#7ed0f5,#1e8fc4); border: 2px solid #1070a0; }
+  .c-new .num-candle:nth-child(2) .num-body { background: linear-gradient(150deg,#ffea80,#e8b800); border: 2px solid #c09000; color: var(--blue-deep); }
+
+  .loaf { position: relative; }
+
+  .banana-row {
+    display: flex; justify-content: center; gap: 4px;
+    font-size: 1rem; margin-bottom: -2px; position: relative; z-index: 4;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.12));
+  }
+
+  .loaf-dome {
+    height: 32px; margin: 0 6px;
+    background: linear-gradient(160deg, #e0995a 0%, #b86828 55%, #8a4418 100%);
+    border-radius: 55% 55% 0 0 / 85% 85% 0 0;
+    border: 2px solid #7a3c14; border-bottom: none;
+    position: relative; overflow: hidden;
+  }
+  .loaf-dome::after {
+    content: '';
+    position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    width: 65%; height: 2.5px;
+    background: linear-gradient(90deg, transparent, #f0b858, #e08828, #f0b858, transparent);
+    border-radius: 3px; opacity: 0.7;
+  }
+
+  .loaf-body {
+    height: 54px;
+    background: linear-gradient(165deg, #c08040 0%, #985020 60%, #6e3410 100%);
+    border-radius: 8px 8px 7px 7px;
+    border: 2px solid #6e3410;
+    position: relative; overflow: hidden;
+  }
+  .loaf-body::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 18% 55%, rgba(255,210,130,0.15) 0%, transparent 52%),
+      radial-gradient(ellipse at 78% 38%, rgba(255,210,130,0.10) 0%, transparent 44%),
+      repeating-linear-gradient(-38deg, transparent 0 5px, rgba(0,0,0,0.03) 5px 6px);
+  }
+  /* banana slices peaking through */
+  .loaf-body::after {
+    content: '';
+    position: absolute; top: 10px; left: 12px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, #ffe090, #e8b800);
+    border: 1.5px solid #c09400;
+    box-shadow: 48px 2px 0 0.5px #e8b800, 96px -1px 0 0 #dda800;
+    opacity: 0.6;
+  }
+
+  .loaf-board {
+    position: absolute; bottom: -11px; left: 50%; transform: translateX(-50%);
+    width: 222px; height: 16px;
+    background: linear-gradient(180deg, #cc9e58, #a07030);
+    border-radius: 5px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  }
+  .loaf-board::after {
+    content: '';
+    position: absolute; inset: 3px 6px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 2px, transparent 2px 12px);
+    border-radius: 3px;
+  }
+
+  .bread-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 0.92rem; color: var(--text-soft);
+    font-weight: 600; opacity: 0.7; letter-spacing: 0.2px;
+  }
+
+  .letter-section {
+    width: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+    animation: fadeUp 0.9s 0.35s both;
+  }
+
+  .open-hint {
+    font-family: 'Caveat', cursive;
+    font-size: 0.92rem; color: var(--blue-deep);
+    opacity: 0.45; letter-spacing: 0.5px;
+    transition: opacity 0.5s;
+    animation: hintFloat 2.2s ease-in-out infinite;
+  }
+  @keyframes hintFloat {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+  }
+
+  .envelope {
+    width: 100%; border-radius: 14px;
+    background: #fdf6e8;
+    border: 1.5px solid #dfc080;
+    box-shadow: 3px 3px 0 #dfc080, 7px 7px 0 rgba(223,192,128,0.22);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.5s ease;
+  }
+  .envelope.open {
+    box-shadow: 3px 3px 0 var(--yellow-deep), 7px 7px 0 rgba(232,184,0,0.18);
+  }
+
+  .env-flap {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px 10px;
+    background: linear-gradient(180deg, #fef2d0, #fdf6e8);
+    border-bottom: 1.5px dashed #dfc080;
+    position: relative;
+    user-select: none;
+  }
+
+  .lace-top { position: absolute; top: 0; left: 0; right: 0; height: 16px; overflow: hidden; }
+  .lace-top svg { width: 100%; height: 16px; }
+
+  .flap-label {
+    font-family: 'Caveat', cursive;
+    font-size: 0.95rem; color: #a07030;
+    opacity: 0.72; margin-top: 8px;
+  }
+  .flap-seal {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 36%, var(--yellow-light), var(--yellow-deep));
+    border: 1.5px solid #c09000;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem; margin-top: 6px;
+    box-shadow: 0 2px 7px rgba(192,144,0,0.25);
+    transition: transform 0.5s ease;
+    flex-shrink: 0;
+  }
+  .envelope.open .flap-seal { transform: rotate(18deg); }
+  
+  .letter-paper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fffef8;
+  }
+  .letter-paper.open {
+    grid-template-rows: 1fr;
+  }
+  .letter-inner-clip {
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.6s 0.15s ease,
+      transform 0.6s 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .letter-paper.open .letter-inner-clip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .letter-inner-pad {
+    padding: 22px 22px 24px;
+    position: relative;
+  }
+
+  .paper-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(
+      180deg,
+      transparent 0px, transparent 28px,
+      rgba(116,200,245,0.06) 28px, rgba(116,200,245,0.06) 29px
+    );
+  }
+
+  .paper-border-left {
+    position: absolute; top: 0; left: 0; bottom: 0; width: 15px;
+    background:
+      radial-gradient(circle at 7px 7px,  transparent 3.5px, #e8c870 3.5px, #e8c870 5.5px, transparent 5.5px),
+      radial-gradient(circle at 7px 21px, transparent 3.5px, #e8c870 3.5px, #e8c870 5.5px, transparent 5.5px);
+    background-size: 14px 14px; opacity: 0.5;
+  }
+  .paper-border-right {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 15px;
+    background:
+      radial-gradient(circle at 7px 7px,  transparent 3.5px, #74c8f5 3.5px, #74c8f5 5.5px, transparent 5.5px),
+      radial-gradient(circle at 7px 21px, transparent 3.5px, #74c8f5 3.5px, #74c8f5 5.5px, transparent 5.5px);
+    background-size: 14px 14px; opacity: 0.4;
+  }
+
+  .letter-content {
+    position: relative; z-index: 1;
+    padding: 0 10px;
+  }
+
+  .letter-photo {
+    float: right; margin: 0 0 14px 16px;
+    position: relative;
+  }
+  .photo-circle {
+    width: 82px; height: 82px; border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #fff;
+    box-shadow:
+      0 0 0 2px var(--yellow),
+      0 0 12px rgba(116,200,245,0.35),
+      0 0 22px rgba(255,224,102,0.22);
+    animation: photoGlow 3.5s ease-in-out infinite;
+  }
+  @keyframes photoGlow {
+    0%,100% { box-shadow: 0 0 0 2px var(--yellow), 0 0 12px rgba(116,200,245,0.35), 0 0 22px rgba(255,224,102,0.22); }
+    50%      { box-shadow: 0 0 0 2.5px var(--yellow-deep), 0 0 16px rgba(116,200,245,0.5), 0 0 30px rgba(255,224,102,0.3); }
+  }
+  .photo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--yellow-light), var(--blue-light));
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 3px;
+  }
+  .photo-placeholder span:first-child { font-size: 1.7rem; }
+  .photo-placeholder span:last-child {
+    font-family: 'Baloo 2', cursive; font-size: 0.52rem; font-weight: 700;
+    color: var(--blue-deep); opacity: 0.6; text-align: center; line-height: 1.3;
+  }
+  .p-deco {
+    position: absolute; font-size: 0.7rem; pointer-events: none;
+    animation: decoFloat 2.8s ease-in-out infinite alternate;
+  }
+  @keyframes decoFloat {
+    from { transform: translateY(0) rotate(-8deg); }
+    to   { transform: translateY(-7px) rotate(8deg); }
+  }
+  .flower-row {
+    font-size: 0.8rem; letter-spacing: 5px;
+    opacity: 0.4; margin-bottom: 12px;
+    color: var(--text-soft);
+    font-family: 'Caveat', cursive;
+  }
+
+  .letter-greeting {
+    font-family: 'Caveat', cursive;
+    font-size: 1.45rem; font-weight: 700;
+    color: var(--blue-deep); margin-bottom: 10px;
+  }
+
+  .letter-body {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem; line-height: 1.95;
+    color: var(--text); font-weight: 400;
+  }
+  .letter-body p { margin-bottom: 12px; }
+  .letter-body p:last-child { margin-bottom: 0; }
+
+  .hi {
+    background: linear-gradient(180deg, transparent 56%, var(--yellow-light) 56%);
+    color: var(--blue-deep); font-weight: 600;
+  }
+
+  .sign-off {
+    clear: both;
+    margin-top: 18px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.08rem; font-weight: 700;
+    color: var(--blue-deep);
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  .flower-row-bottom {
+    font-size: 0.75rem; letter-spacing: 5px;
+    opacity: 0.32; margin-top: 14px;
+    text-align: center;
+    color: var(--text-soft);
+    font-family: 'Caveat', cursive;
+  }
+
+  .lace-bottom { width: 100%; height: 18px; display: block; margin-top: 4px; }
+
+  .footer {
+    font-family: 'Caveat', cursive;
+    font-size: 0.88rem; color: var(--text-soft);
+    opacity: 0.45; text-align: center;
+    letter-spacing: 0.3px;
+    animation: fadeUp 0.9s 0.5s both;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding: 40px 20px 64px; gap: 40px; }
+    .photo-circle { width: 68px; height: 68px; }
+    .letter-body { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bubbles-bg" id="bubblesContainer"></div>
+
+<main class="page">
+  <header class="header">
+    <div class="eyebrow">✦ a little something for you ✦</div>
+    <h1 class="main-title">Happy Birthday,<br><em>Hannah Phoebe</em> 🌼</h1>
+    <p class="subtitle">today the world is a little brighter because of you</p>
+    <div class="date-pill"></div>
+  </header>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot">🫧</div>
+    <div class="divider-line"></div>
+  </div>
+  
+  <section class="bread-section">
+    <div class="label"> baked with love</div>
+    <div class="bread-wrap">
+      <div class="loaf">
+
+        <div class="candles-stage">
+          <div class="c-group c-old">
+            <div class="num-candle"><div class="flame"></div><div class="num-body">2</div></div>
+            <div class="num-candle"><div class="flame"></div><div class="num-body">1</div></div>
+          </div>
+        
+          <div class="c-group c-new">
+            <div class="num-candle"><div class="flame"></div><div class="num-body">2</div></div>
+            <div class="num-candle"><div class="flame"></div><div class="num-body">2</div></div>
+          </div>
+        </div>
+
+        <div class="banana-row"></div>
+        <div class="loaf-dome"></div>
+        <div class="loaf-body"></div>
+        <div class="loaf-board"></div>
+      </div>
+    </div>
+    <p class="bread-caption">little treat just</p>
+  </section>
+
+  <div class="divider" style="animation-delay:0.3s">
+    <div class="divider-line"></div>
+    <div class="divider-dot">✿</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <section class="letter-section">
+    <div class="label">💌 a letter</div>
+    <p class="open-hint" id="openHint">tap to open ↓</p>
+
+    <div class="envelope" id="envelope" role="button" aria-expanded="false">
+
+      <div class="env-flap" id="envFlap">
+        <div class="lace-top">
+          <svg viewBox="0 0 400 16" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="lt" x="0" y="0" width="20" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="5"  r="3.5" fill="none" stroke="#dfc080" stroke-width="1.4"/>
+                <circle cx="10" cy="5"  r="1.2" fill="#f5e4a8"/>
+                <line x1="10" y1="8.5" x2="10" y2="16" stroke="#dfc080" stroke-width="1"/>
+                <line x1="0"  y1="5"   x2="6.5" y2="5" stroke="#dfc080" stroke-width="1"/>
+                <line x1="13.5" y1="5" x2="20" y2="5"  stroke="#dfc080" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="16" fill="url(#lt)"/>
+          </svg>
+        </div>
+        <div class="flap-label">a note, just for you 🌼</div>
+        <div class="flap-seal">💛</div>
+      </div>
+
+      <div class="letter-paper" id="letterPaper">
+        <div class="letter-inner-clip">
+          <div class="letter-inner-pad">
+            <div class="paper-lines"></div>
+            <div class="paper-border-left"></div>
+            <div class="paper-border-right"></div>
+
+            <div class="letter-content">
+              <div class="letter-photo">
+                <div class="photo-circle">
+                  
+                   <img src="nanah.jpg" alt="Birthday Girl"
+                </div>
+                <div class="p-deco" style="top:-9px;right:-6px;animation-delay:0.3s">✨</div>
+                <div class="p-deco" style="bottom:-7px;left:-5px;animation-delay:1s">🫧</div>
+              </div>
+
+              <div class="flower-row">✿ ❀ ✿ ❀ ✿</div>
+              <div class="letter-greeting">Hey, you…</div>
+
+              <div class="letter-body">
+                <p>Happy Birthday, my sunshine 🌼</p>
+                <p>
+                  I hope the moment you read this, something warm wraps
+                  around your heart — soft and gentle, like it was made
+                  just for you. Because today? <span class="hi">It's yours.</span>
+                </p>
+                <p>
+                  You remind me so much of <span class="hi">Bubbles</span> —
+                  You remind me a bit of Bubbles—light and easy to smile with. I hope your day is going well, with small moments that make you smile.
+                </p>
+                <p>
+                  I just want you to know I appreciate you. There’s something about your presence that feels calm and good—it makes things a little lighter.
+                </p>
+                
+                <p>
+                  May this <span class="hi">22nd year</span> be softer than
+                  the ones before, sweeter than a warm slice of
+                  <span class="hi">banana bread</span> on a slow morning,
+                  and full of the little things that make your eyes light up.
+                </p>
+                <p>
+                  I’m really glad I get to know you. You make ordinary moments feel a bit more special.
+                </p>
+                <p>
+                  You deserve a day that feels soft, happy, and a little brighter.
+                </p>
+              </div>
+
+              <div class="sign-off">
+                with all the love I have, <br/>
+                your someone special 💛💙
+              </div>
+
+              <div class="flower-row-bottom">✿ ❀ ✿ ❀ ✿</div>
+            </div>
+            <svg class="lace-bottom" viewBox="0 0 400 18" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="lb" x="0" y="0" width="20" height="18" patternUnits="userSpaceOnUse">
+                  <circle cx="10" cy="13"  r="3.5" fill="none" stroke="#a8dcf8" stroke-width="1.4"/>
+                  <circle cx="10" cy="13"  r="1.2" fill="#d6eeff"/>
+                  <line x1="10" y1="0"    x2="10" y2="9.5"  stroke="#a8dcf8" stroke-width="1"/>
+                  <line x1="0"  y1="13"   x2="6.5" y2="13" stroke="#a8dcf8" stroke-width="1"/>
+                  <line x1="13.5" y1="13" x2="20" y2="13"  stroke="#a8dcf8" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="400" height="18" fill="url(#lb)"/>
+            </svg>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    made with 💛 and 🫧 just for you &nbsp;·&nbsp; may 7th, forever yours
+  </footer>
+
+</main>
+
+<script>
+  
+  const env    = document.getElementById('envelope');
+  const paper  = document.getElementById('letterPaper');
+  const hint   = document.getElementById('openHint');
+  let isOpen   = false;
+
+  let tx = 0, ty = 0;
+
+  function toggleLetter() {
+    isOpen = !isOpen;
+    paper.classList.toggle('open', isOpen);
+    env.classList.toggle('open', isOpen);
+    env.setAttribute('aria-expanded', isOpen);
+    hint.textContent  = isOpen ? 'tap to close ↑' : 'tap to open ↓';
+    hint.style.opacity = isOpen ? '0.35' : '0.45';
+  }
+  
+  document.getElementById('envFlap').addEventListener('click', toggleLetter);
+
+  
+  env.addEventListener('touchstart', e => {
+    tx = e.touches[0].clientX;
+    ty = e.touches[0].clientY;
+  }, {passive: true});
+
+  env.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = Math.abs(e.changedTouches[0].clientY - ty);
+    if (Math.abs(dx) > 38 && dy < 55) {
+      if (dx > 0 && !isOpen) toggleLetter();
+      if (dx < 0 &&  isOpen) toggleLetter();
+    }
+  }, {passive: true});
+
+  
+  const bc = document.getElementById('bubblesContainer');
+  const COLS = [
+    'rgba(116,200,245,0.3)','rgba(255,224,102,0.3)',
+    'rgba(214,238,255,0.45)','rgba(255,248,204,0.45)','rgba(255,255,255,0.4)'
+  ];
+  function makeBubble() {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const s = 16 + Math.random() * 52;
+    b.style.cssText =
+      `width:${s}px;height:${s}px;left:${Math.random()*100}%;` +
+      `background:${COLS[~~(Math.random()*COLS.length)]};` +
+      `border:1.5px solid rgba(255,255,255,0.45);` +
+      `animation-duration:${6+Math.random()*10}s;` +
+      `animation-delay:${Math.random()*9}s;` +
+      `box-shadow:inset -2px -2px 6px rgba(255,255,255,0.35);`;
+    bc.appendChild(b);
+    b.addEventListener('animationend', () => b.remove());
+  }
+  for (let i = 0; i < 18; i++) makeBubble();
+  setInterval(makeBubble, 700);
+</script>
+</body>
+</html>
